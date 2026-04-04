@@ -5,6 +5,8 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { WebhookModule } from './webhook/webhook.module';
 import { Webhook } from './webhook/entities/webhook.entity';
+import { ExternalEventsModule } from './external-events/external-events.module';
+import { ExternalEvent } from './external-events/entities/external-event.entity';
 
 @Module({
   imports: [
@@ -15,10 +17,11 @@ import { Webhook } from './webhook/entities/webhook.entity';
     TypeOrmModule.forRoot({
       type: 'postgres',
       url: process.env.DATABASE_URL,
-      entities: [Webhook],
+      entities: [Webhook, ExternalEvent],
       synchronize: true,
     }),
     WebhookModule,
+    ExternalEventsModule,
   ],
   controllers: [AppController],
   providers: [AppService],
