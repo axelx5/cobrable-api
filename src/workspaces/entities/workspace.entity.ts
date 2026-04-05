@@ -54,6 +54,62 @@ export class Workspace {
   mpUserName: string | null;
 
   @ApiProperty({
+    description: 'MercadoPago client ID for test environment',
+    nullable: true,
+  })
+  @Column({ name: 'mp_client_id_test', type: 'varchar', nullable: true })
+  mpClientIdTest: string | null;
+
+  @ApiProperty({
+    description: 'MercadoPago client secret for test environment',
+    nullable: true,
+  })
+  @Column({ name: 'mp_client_secret_test', type: 'varchar', nullable: true })
+  mpClientSecretTest: string | null;
+
+  @ApiProperty({
+    description: 'MercadoPago access token for test environment',
+    nullable: true,
+  })
+  @Column({ name: 'mp_access_token_test', type: 'varchar', nullable: true })
+  mpAccessTokenTest: string | null;
+
+  @ApiProperty({
+    description: 'MercadoPago refresh token for test environment',
+    nullable: true,
+  })
+  @Column({ name: 'mp_refresh_token_test', type: 'varchar', nullable: true })
+  mpRefreshTokenTest: string | null;
+
+  @ApiProperty({
+    description: 'MercadoPago client ID for production environment',
+    nullable: true,
+  })
+  @Column({ name: 'mp_client_id_prod', type: 'varchar', nullable: true })
+  mpClientIdProd: string | null;
+
+  @ApiProperty({
+    description: 'MercadoPago client secret for production environment',
+    nullable: true,
+  })
+  @Column({ name: 'mp_client_secret_prod', type: 'varchar', nullable: true })
+  mpClientSecretProd: string | null;
+
+  @ApiProperty({
+    description: 'MercadoPago access token for production environment',
+    nullable: true,
+  })
+  @Column({ name: 'mp_access_token_prod', type: 'varchar', nullable: true })
+  mpAccessTokenProd: string | null;
+
+  @ApiProperty({
+    description: 'MercadoPago refresh token for production environment',
+    nullable: true,
+  })
+  @Column({ name: 'mp_refresh_token_prod', type: 'varchar', nullable: true })
+  mpRefreshTokenProd: string | null;
+
+  @ApiProperty({
     enum: WorkspaceStatus,
     description: 'Workspace connection status',
   })

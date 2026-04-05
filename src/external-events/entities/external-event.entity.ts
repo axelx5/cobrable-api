@@ -10,6 +10,11 @@ import {
 import { ApiProperty } from '@nestjs/swagger';
 import { Webhook } from '../../webhook/entities/webhook.entity';
 
+export enum EventEnvironment {
+  TEST = 'test',
+  PRODUCTION = 'production',
+}
+
 @Entity('external_events')
 export class ExternalEvent {
   @ApiProperty({ description: 'Unique identifier of the external event' })
@@ -33,6 +38,13 @@ export class ExternalEvent {
   @ApiProperty({ description: 'Whether the event has been processed' })
   @Column({ default: false })
   processed: boolean;
+
+  @ApiProperty({
+    enum: EventEnvironment,
+    description: 'Environment of the event (test or production)',
+  })
+  @Column({ type: 'varchar', default: EventEnvironment.TEST })
+  environment: EventEnvironment;
 
   @ApiProperty({ description: 'Event creation timestamp' })
   @CreateDateColumn({ name: 'created_at' })

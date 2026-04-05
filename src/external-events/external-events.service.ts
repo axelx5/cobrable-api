@@ -1,7 +1,10 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import { ExternalEvent } from './entities/external-event.entity';
+import {
+  ExternalEvent,
+  EventEnvironment,
+} from './entities/external-event.entity';
 import { CreateExternalEventDto } from './dto/create-external-event.dto';
 import { UpdateExternalEventDto } from './dto/update-external-event.dto';
 
@@ -21,6 +24,7 @@ export class ExternalEventsService {
       payload: createExternalEventDto.payload,
       hookUrl: createExternalEventDto.hook_url,
       processed: createExternalEventDto.processed ?? false,
+      environment: createExternalEventDto.environment ?? EventEnvironment.TEST,
     });
     return this.externalEventRepository.save(externalEvent);
   }

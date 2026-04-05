@@ -5,7 +5,9 @@ import {
   IsObject,
   IsOptional,
   IsBoolean,
+  IsEnum,
 } from 'class-validator';
+import { EventEnvironment } from '../entities/external-event.entity';
 
 export class CreateExternalEventDto {
   @ApiProperty({ description: 'Type of the event' })
@@ -37,4 +39,13 @@ export class CreateExternalEventDto {
   @IsOptional()
   @IsBoolean()
   processed?: boolean;
+
+  @ApiProperty({
+    enum: EventEnvironment,
+    description: 'Environment of the event',
+    required: false,
+  })
+  @IsOptional()
+  @IsEnum(EventEnvironment)
+  environment?: EventEnvironment;
 }
