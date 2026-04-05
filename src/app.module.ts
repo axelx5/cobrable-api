@@ -13,6 +13,13 @@ import { SubscriptionsModule } from './subscriptions/subscriptions.module';
 import { Subscription } from './subscriptions/entities/subscription.entity';
 import { WorkspacesModule } from './workspaces/workspaces.module';
 import { Workspace } from './workspaces/entities/workspace.entity';
+import { AuthModule } from './auth/auth.module';
+import { UsersModule } from './users/users.module';
+import { MembershipsModule } from './memberships/memberships.module';
+import { InvitationsModule } from './invitations/invitations.module';
+import { User } from './users/entities/user.entity';
+import { Membership } from './memberships/entities/membership.entity';
+import { Invitation } from './invitations/entities/invitation.entity';
 
 @Module({
   imports: [
@@ -23,9 +30,22 @@ import { Workspace } from './workspaces/entities/workspace.entity';
     TypeOrmModule.forRoot({
       type: 'postgres',
       url: process.env.DATABASE_URL,
-      entities: [Webhook, ExternalEvent, Payment, Subscription, Workspace],
+      entities: [
+        Webhook,
+        ExternalEvent,
+        Payment,
+        Subscription,
+        Workspace,
+        User,
+        Membership,
+        Invitation,
+      ],
       synchronize: true,
     }),
+    AuthModule,
+    UsersModule,
+    MembershipsModule,
+    InvitationsModule,
     WebhookModule,
     ExternalEventsModule,
     PaymentsModule,
