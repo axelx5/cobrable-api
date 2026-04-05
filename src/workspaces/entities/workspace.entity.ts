@@ -110,6 +110,27 @@ export class Workspace {
   mpRefreshTokenProd: string | null;
 
   @ApiProperty({
+    description: 'MercadoPago site ID (MLA, MLB, MLM, MCO, MLC, MLU, MPE, MEC)',
+    nullable: true,
+  })
+  @Column({ name: 'mp_site_id', type: 'varchar', nullable: true })
+  mpSiteId: string | null;
+
+  @ApiProperty({
+    description: 'MercadoPago webhook secret key for test environment',
+    nullable: true,
+  })
+  @Column({ name: 'mp_webhook_secret_test', type: 'varchar', nullable: true })
+  mpWebhookSecretTest: string | null;
+
+  @ApiProperty({
+    description: 'MercadoPago webhook secret key for production environment',
+    nullable: true,
+  })
+  @Column({ name: 'mp_webhook_secret_prod', type: 'varchar', nullable: true })
+  mpWebhookSecretProd: string | null;
+
+  @ApiProperty({
     enum: WorkspaceStatus,
     description: 'Workspace connection status',
   })

@@ -46,6 +46,13 @@ export class ExternalEvent {
   @Column({ type: 'varchar', default: EventEnvironment.TEST })
   environment: EventEnvironment;
 
+  @ApiProperty({
+    description: 'MercadoPago site ID (MLA, MLB, MLM, etc)',
+    nullable: true,
+  })
+  @Column({ name: 'site_id', type: 'varchar', nullable: true })
+  siteId: string | null;
+
   @ApiProperty({ description: 'Event creation timestamp' })
   @CreateDateColumn({ name: 'created_at' })
   createdAt: Date;

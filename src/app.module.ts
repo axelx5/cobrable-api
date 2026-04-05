@@ -18,6 +18,7 @@ import { UsersModule } from './users/users.module';
 import { MembershipsModule } from './memberships/memberships.module';
 import { InvitationsModule } from './invitations/invitations.module';
 import { WebhookReceiverModule } from './webhook-receiver/webhook-receiver.module';
+import { MercadoPagoModule } from './mercadopago/mercadopago.module';
 import { User } from './users/entities/user.entity';
 import { Membership } from './memberships/entities/membership.entity';
 import { Invitation } from './invitations/entities/invitation.entity';
@@ -53,6 +54,7 @@ import { Invitation } from './invitations/entities/invitation.entity';
     SubscriptionsModule,
     WorkspacesModule,
     WebhookReceiverModule,
+    MercadoPagoModule,
   ],
   controllers: [AppController],
   providers: [AppService],
