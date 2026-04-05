@@ -11,6 +11,8 @@ import { PaymentsModule } from './payments/payments.module';
 import { Payment } from './payments/entities/payment.entity';
 import { SubscriptionsModule } from './subscriptions/subscriptions.module';
 import { Subscription } from './subscriptions/entities/subscription.entity';
+import { WorkspacesModule } from './workspaces/workspaces.module';
+import { Workspace } from './workspaces/entities/workspace.entity';
 
 @Module({
   imports: [
@@ -21,13 +23,14 @@ import { Subscription } from './subscriptions/entities/subscription.entity';
     TypeOrmModule.forRoot({
       type: 'postgres',
       url: process.env.DATABASE_URL,
-      entities: [Webhook, ExternalEvent, Payment, Subscription],
+      entities: [Webhook, ExternalEvent, Payment, Subscription, Workspace],
       synchronize: true,
     }),
     WebhookModule,
     ExternalEventsModule,
     PaymentsModule,
     SubscriptionsModule,
+    WorkspacesModule,
   ],
   controllers: [AppController],
   providers: [AppService],
