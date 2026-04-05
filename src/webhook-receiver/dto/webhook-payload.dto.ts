@@ -45,17 +45,4 @@ export class WebhookQueryDto {
   @IsOptional()
   @IsEnum(EventEnvironment)
   env?: EventEnvironment;
-
-  @ApiProperty({
-    description: 'Notification data ID from MercadoPago',
-    required: false,
-  })
-  @IsOptional()
-  @IsString()
-  'data.id'?: string;
-
-  @ApiProperty({ description: 'Notification type', required: false })
-  @IsOptional()
-  @IsString()
-  type?: string;
 }
