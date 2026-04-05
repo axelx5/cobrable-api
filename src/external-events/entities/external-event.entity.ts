@@ -5,6 +5,7 @@ import {
   CreateDateColumn,
   ManyToOne,
   JoinColumn,
+  OneToMany,
 } from 'typeorm';
 import { ApiProperty } from '@nestjs/swagger';
 import { Webhook } from '../../webhook/entities/webhook.entity';
@@ -46,4 +47,7 @@ export class ExternalEvent {
   @ManyToOne(() => Webhook, { onDelete: 'CASCADE' })
   @JoinColumn({ name: 'hook_url', referencedColumnName: 'hookUrl' })
   webhook: Webhook;
+
+  @OneToMany('Subscription', 'externalEvent')
+  subscriptions: any[];
 }
